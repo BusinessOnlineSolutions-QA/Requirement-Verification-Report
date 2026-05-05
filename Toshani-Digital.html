@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Requirement Verification Report - Toshani Digital</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-light: #3b82f6;
+      --secondary-color: #64748b;
+
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+      --partial-color: #f97316;
+      --pending-color: #8b5cf6;
+
+      --light-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-light: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    .report-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .report-header {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: #fff;
+      padding: 40px 32px 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .report-header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .report-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      position: relative;
+      letter-spacing: 0.2px;
+    }
+
+    .header-subtitle {
+      font-size: 16px;
+      opacity: 0.95;
+      margin-bottom: 18px;
+      position: relative;
+      max-width: 900px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .meta-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .project-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      position: relative;
+    }
+
+    .project-info-item {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 14px;
+    }
+
+    .project-info-item i { margin-right: 10px; font-size: 16px; }
+
+    /* Sections */
+    .section {
+      padding: 32px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--card-bg);
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section-header {
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-color);
+      position: relative;
+    }
+
+    .section-header::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 90px;
+      height: 2px;
+      background: var(--primary-color);
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .section-description {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 980px;
+    }
+
+    /* Helper Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .info-card {
+      background: var(--light-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* KPI Summary */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .kpi {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi .label {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .kpi .value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.2px;
+    }
+
+    .kpi .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .dot-available { background: var(--success-color); }
+    .dot-partial { background: var(--partial-color); }
+    .dot-pending { background: var(--pending-color); }
+    .dot-not { background: var(--danger-color); }
+    .dot-clar { background: var(--warning-color); }
+
+    /* Tables */
+    .requirement-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 18px 0 24px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .requirement-table th {
+      background: var(--light-bg);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 16px 18px;
+      border-bottom: 2px solid var(--border-color);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .requirement-table td {
+      padding: 18px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+      background: var(--card-bg);
+      transition: background-color 0.2s ease;
+    }
+
+    .requirement-table tr:hover td { background: #f8fafc; }
+    .requirement-table tr:last-child td { border-bottom: none; }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .status-badge i { margin-right: 6px; font-size: 12px; }
+
+    .status-available { background: rgba(16,185,129,0.12); color: var(--success-color); border: 1px solid rgba(16,185,129,0.25); }
+    .status-partial { background: rgba(249,115,22,0.12); color: var(--partial-color); border: 1px solid rgba(249,115,22,0.25); }
+    .status-not-available { background: rgba(239,68,68,0.12); color: var(--danger-color); border: 1px solid rgba(239,68,68,0.25); }
+    .status-pending { background: rgba(139,92,246,0.12); color: var(--pending-color); border: 1px solid rgba(139,92,246,0.25); }
+    .status-clarification { background: rgba(245,158,11,0.12); color: var(--warning-color); border: 1px solid rgba(245,158,11,0.25); }
+
+    /* Scope Tags */
+    .scope-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    .scope-merchant { border-color: rgba(37,99,235,0.25); color: rgba(37,99,235,0.95); background: rgba(37,99,235,0.06); }
+    .scope-b2b { border-color: rgba(16,185,129,0.22); color: rgba(16,185,129,0.95); background: rgba(16,185,129,0.07); }
+    .scope-shared { border-color: rgba(100,116,139,0.25); color: rgba(100,116,139,0.95); background: rgba(100,116,139,0.06); }
+    .scope-confirm { border-color: rgba(245,158,11,0.25); color: rgba(245,158,11,0.95); background: rgba(245,158,11,0.07); }
+
+    /* Notes */
+    .notes-content { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+    .notes-content strong { color: var(--text-primary); font-weight: 700; }
+
+    /* Lists */
+    .feature-list, .gap-list { list-style: none; padding: 0; }
+    .feature-list li {
+      padding: 10px 0 10px 26px;
+      position: relative;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .feature-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success-color);
+      font-weight: 900;
+      font-size: 16px;
+      top: 9px;
+    }
+
+    .gap-list li {
+      padding: 9px 0 9px 26px;
+      position: relative;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .gap-list li:before {
+      content: "!";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      background: rgba(239,68,68,0.10);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--danger-color);
+      font-weight: 900;
+      font-size: 12px;
+      top: 10px;
+    }
+
+    /* Summary Section */
+    .summary-section {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 18px;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .summary-section h3 {
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-section h3 i { color: var(--primary-color); }
+
+    /* Footer */
+    .report-footer {
+      background: var(--light-bg);
+      padding: 28px;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body { padding: 16px; }
+      .section { padding: 22px 18px; }
+      .report-header { padding: 30px 20px 22px 20px; }
+      .report-header h1 { font-size: 26px; }
+      .requirement-table { display: block; overflow-x: auto; }
+      .project-info-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .report-container { box-shadow: none; border-radius: 0; }
+      .report-header { background: #fff !important; color: #000 !important; border-bottom: 3px solid #000; }
+      .meta-pill, .project-info-item { background: #fff !important; color: #000 !important; border: 1px solid #ddd !important; }
+      .status-badge { border: 1px solid #bbb !important; }
+      .kpi { box-shadow: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="report-container">
+
+    <!-- Header -->
+    <header class="report-header">
+      <h1>Requirement Verification Report</h1>
+      <div class="header-subtitle">
+        Verification of requirements shared by Toshani Digital against the currently available features in our Merchant Portal and B2B Panel. This report highlights availability, gaps, and items needing clarification for final scope closure.
+      </div>
+
+      <div class="header-meta">
+        <span class="meta-pill"><i class="fas fa-file-signature"></i><strong>Version:</strong>&nbsp;1.0</span>
+        <span class="meta-pill"><i class="fas fa-user-check"></i><strong>Prepared By:</strong>&nbsp;Gurvinder Singh</span>
+        <span class="meta-pill"><i class="fas fa-shield-alt"></i><strong>Confidential:</strong>&nbsp;Internal & Client Review</span>
+      </div>
+
+      <div class="project-info-grid">
+        <div class="project-info-item"><i class="fas fa-project-diagram"></i><span><strong>Project:</strong> Toshani Digital</span></div>
+        <div class="project-info-item"><i class="fas fa-columns"></i><span><strong>Coverage:</strong> Merchant Portal + B2B Panel</span></div>
+        <div class="project-info-item"><i class="fas fa-bullseye"></i><span><strong>Objective:</strong> Gap analysis & enhancement planning</span></div>
+        <div class="project-info-item"><i class="fas fa-calendar-alt"></i><span><strong>Date:</strong> January 15, 2026</span></div>
+      </div>
+    </header>
+
+    <!-- How to read -->
+    <section class="section">
+      <div class="section-header">
+        <h2>How to Read This Report</h2>
+        <div class="section-description">
+          Each requirement is mapped to the current system status and a note describing what is available today, what needs enhancement, and what requires clarification before development.
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-tags"></i> Status Legend</h4>
+          <div class="legend-row">
+            <span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span>
+            <span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span>
+            <span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span>
+            <span class="status-badge status-not-available"><i class="fas fa-times-circle"></i>Not Implemented</span>
+            <span class="status-badge status-clarification"><i class="fas fa-question-circle"></i>Clarification Required</span>
+          </div>
+          <p style="margin-top:10px;">
+            <strong>Available</strong> = already present and usable. <strong>Partially Available</strong> = exists but not fully aligned with the requested structure.
+            <strong>Pending / Planned</strong> = discussed but requires finalization. <strong>Not Implemented</strong> = requires development.
+            <strong>Clarification Required</strong> = scope/definition needed before confirming feasibility.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h4><i class="fas fa-layer-group"></i> Scope Legend</h4>
+          <div class="legend-row">
+            <span class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</span>
+            <span class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</span>
+            <span class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</span>
+            <span class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</span>
+          </div>
+          <p style="margin-top:10px;">
+            Scope tags indicate where the requirement belongs (Merchant Portal, B2B Panel, or shared across both), and whether further confirmation is needed to proceed.
+          </p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi"><div><div class="label">Available</div><div class="value" id="kpiAvailable">0</div></div><span class="dot dot-available"></span></div>
+        <div class="kpi"><div><div class="label">Partially Available</div><div class="value" id="kpiPartial">0</div></div><span class="dot dot-partial"></span></div>
+        <div class="kpi"><div><div class="label">Pending / Planned</div><div class="value" id="kpiPending">0</div></div><span class="dot dot-pending"></span></div>
+        <div class="kpi"><div><div class="label">Not Implemented</div><div class="value" id="kpiNot">0</div></div><span class="dot dot-not"></span></div>
+        <div class="kpi"><div><div class="label">Clarification Required</div><div class="value" id="kpiClar">0</div></div><span class="dot dot-clar"></span></div>
+      </div>
+    </section>
+
+    <!-- 1. Platform & Access Control -->
+    <section class="section">
+      <div class="section-header">
+        <h2>1. Platform & Access Control</h2>
+        <div class="section-description">
+          Role-based access, authentication, account governance, and support features expected across stakeholders.
+          <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+        </div>
+      </div>
+
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th width="42%">Requirement</th>
+            <th width="20%">Current Status</th>
+            <th width="38%">Detailed Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Secure login with multi-level authentication</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Merchant panel currently does <strong>not</strong> have multi-level authentication. In the B2B panel, <strong>CAPTCHA</strong> is implemented.
+              OTP-based authentication can be added to both panels for enhanced security.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Role-based access (Admin / MD / Distributor / Retailer / Reseller / B2B)</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Merchant panel follows <strong>Super Admin → Admin</strong>. B2B panel follows <strong>Super Admin → Admin → Retailer</strong>.
+              The requested <strong>Master Distributor / Distributor hierarchy</strong> is not currently available in B2B as specified.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>User profile & KYC management</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Fully available and working in the B2B panel. <strong>Merchant panel does not currently have KYC management</strong>.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Password reset, session control & login history</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Password reset and session control are implemented. Login history data exists in the database; a dedicated UI/report section can be developed.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Real-time dashboard with key performance metrics</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Available in the B2B panel. <strong>Not available in the Merchant panel</strong>.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Notification system (system alerts, service updates)</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Implemented and functional.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Ticket & support management system</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              B2B panel has a ticketing system. Merchant panel has a <strong>dispute module</strong> which can be enhanced into a full ticketing system.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Multi-language support (optional)</td>
+            <td><span class="status-badge status-not-available"><i class="fas fa-times-circle"></i>Not Implemented</span></td>
+            <td class="notes-content">
+              Can be implemented if required.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Mobile-responsive web interface</td>
+            <td><span class="status-badge status-not-available"><i class="fas fa-times-circle"></i>Not Implemented</span></td>
+            <td class="notes-content">
+              Can be developed to ensure usability across mobile and tablet devices.
+              <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. Reseller Panel -->
+    <section class="section">
+      <div class="section-header">
+        <h2>2. Reseller Panel – Required Features</h2>
+        <div class="section-description">
+          Partner-facing functionality to manage downstream users, funds, services, and reporting with transparency.
+          <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--text-primary); margin-bottom: 12px; font-size: 17px; font-weight: 800;">User & Network Management</h3>
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Add, activate, suspend, or block retailers / sub-resellers</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Add and activate are supported. Suspend/block can be managed via <strong>Inactive</strong> status.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Role & permission assignment</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Already implemented.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Network hierarchy & performance view</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Hierarchy exists as <strong>Super Admin → Admin</strong>. Performance view requires analytics development.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>KYC approval status tracking</td>
+            <td><span class="status-badge status-not-available"><i class="fas fa-times-circle"></i>Not Implemented</span></td>
+            <td class="notes-content">
+              Needs implementation for reseller visibility and approval workflow.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color: var(--text-primary); margin: 22px 0 12px; font-size: 17px; font-weight: 800;">Wallet & Financial Management</h3>
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reseller wallet balance view</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Admin wallet acts as retailer wallet under Super Admin and is viewable.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Fund transfer to retailers</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Supported under current flow. (Here, ‘retailer’ refers to the admin panel in our system.)
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Fund request & approval workflow</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Managed through the existing <strong>Make Payment</strong> flow.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Wallet ledger & transaction history</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Fully implemented.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Role-based commission & margin configuration</td>
+            <td><span class="status-badge status-clarification"><i class="fas fa-question-circle"></i>Clarification Required</span></td>
+            <td class="notes-content">
+              Commissions are currently <strong>user-based</strong> (not role-based). Role-based commission rules must be confirmed (definition, hierarchy, and slab handling).
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Settlement & payout tracking</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Implemented.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color: var(--text-primary); margin: 22px 0 12px; font-size: 17px; font-weight: 800;">Service Management</h3>
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Enable / disable services for downstream users</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Already available in existing service management controls.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Service-wise transaction limits</td>
+            <td><span class="status-badge status-not-available"><i class="fas fa-times-circle"></i>Not Implemented</span></td>
+            <td class="notes-content">
+              Limiting downstream usage per service requires development (limits, enforcement rules, and reporting).
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Live service status (up/down)</td>
+            <td><span class="status-badge status-clarification"><i class="fas fa-question-circle"></i>Clarification Required</span></td>
+            <td class="notes-content">
+              Clarify expectation: visibility (admin/reseller), data source (API heartbeat/provider), and downtime definition.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Commission slab visibility</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Available via existing commission reporting/visibility.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color: var(--text-primary); margin: 22px 0 10px; font-size: 17px; font-weight: 800;">Reports & Analytics</h3>
+      <div class="info-card">
+        <h4><i class="fas fa-chart-bar"></i> Available Reports</h4>
+        <ul class="feature-list">
+          <li>Date-wise & service-wise transaction reports</li>
+          <li>Commission & earning reports</li>
+          <li>Wallet reconciliation reports</li>
+          <li>Report export (Excel / PDF)</li>
+        </ul>
+        <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+      </div>
+    </section>
+
+    <!-- 3. B2B Panel -->
+    <section class="section">
+      <div class="section-header">
+        <h2>3. B2B Panel – Required Features</h2>
+        <div class="section-description">
+          B2B panel requirements focused on high-volume operations with automation, governance, and reporting.
+          <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--text-primary); margin-bottom: 12px; font-size: 17px; font-weight: 800;">Business & Account Management</h3>
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Business profile & KYC management</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Fully functional.
+              <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Multiple user / sub-user creation</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Supported as <strong>Admin → Retailer → End-user services</strong>.
+              <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Role & permission mapping</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Implemented.
+              <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>API access management (if applicable)</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">
+              Scope to be finalized. This falls under merchant/API scope depending on final integration model.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color: var(--text-primary); margin: 22px 0 12px; font-size: 17px; font-weight: 800;">Wallet & Settlement</h3>
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Main wallet & sub-wallet handling</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              In B2B, admin behaves as merchant wallet panel and retailers operate on a virtual wallet. Final wallet hierarchy and ledger separation should be confirmed.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Fund load & transfer tracking</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Available via fund flows and reporting.
+              <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Auto / manual settlement options</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Supported as per current process.
+              <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Payout & refund management</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Supported in current system flow.
+              <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Daily and monthly reconciliation</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">
+              Requires requirement finalization and reconciliation format (reports, ownership, automation level).
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color: var(--text-primary); margin: 22px 0 12px; font-size: 17px; font-weight: 800;">Service & API Management</h3>
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Service enable / disable controls</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">
+              Available in current controls.
+              <div class="scope-tag scope-b2b"><i class="fas fa-briefcase"></i>B2B Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>API key generation & rotation</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">
+              API key generation is merchant-scope. Rotation requirement needs final definition (frequency, access roles, impact).
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>IP whitelisting</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">
+              Applicable under merchant/API management scope.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>API usage & performance monitoring</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">
+              Applicable under merchant/API management scope.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Webhook configuration</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">
+              Applicable under merchant/API management scope.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color: var(--text-primary); margin: 22px 0 12px; font-size: 17px; font-weight: 800;">Advanced Reporting</h3>
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Real-time transaction monitoring</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">
+              Mentioned as merchant/API scope in current understanding; can be implemented as dashboard reporting if required.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>API logs & callback logs</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">
+              Logging exists; UI/report visibility needs enhancement and scope alignment.
+              <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Success / failure ratio analytics</td>
+            <td><span class="status-badge status-not-available"><i class="fas fa-times-circle"></i>Not Implemented</span></td>
+            <td class="notes-content">
+              Requires analytics dashboards and tracking logic.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+          <tr>
+            <td>SLA & downtime reports</td>
+            <td><span class="status-badge status-clarification"><i class="fas fa-question-circle"></i>Clarification Required</span></td>
+            <td class="notes-content">
+              SLA definition and downtime measurement method needed before implementation.
+              <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Transaction & Service Integrations -->
+    <section class="section">
+      <div class="section-header">
+        <h2>4. Transaction & Service Integrations</h2>
+        <div class="section-description">
+          Service availability depends on final API onboarding, approvals, and commercial scope. Each service should support tracking, refunds, commissions, and limits.
+          <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-plug"></i> Services Covered</h4>
+          <ul class="feature-list">
+            <li>AEPS (Cash Withdrawal, Balance Enquiry, Mini Statement)</li>
+            <li>Micro ATM</li>
+            <li>DMT (Domestic Money Transfer)</li>
+            <li>BBPS (Bill Payments)</li>
+            <li>Recharge (Mobile, DTH, FASTag)</li>
+            <li>Payouts</li>
+            <li>Verification APIs (PAN, Aadhaar, Bank)</li>
+            <li>TPAP / UPI services</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h4><i class="fas fa-list-check"></i> Required Capabilities Per Service</h4>
+          <ul class="feature-list">
+            <li>Transaction status tracking</li>
+            <li>Auto / manual refund handling</li>
+            <li>Commission calculation</li>
+            <li>Service-wise transaction limits</li>
+          </ul>
+          <p style="margin-top:10px;">
+            Note: Some limit controls require development based on policy definitions (per user/per role/per service).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Security & Control Features -->
+    <section class="section">
+      <div class="section-header">
+        <h2>5. Security & Control Features (Mandatory)</h2>
+        <div class="section-description">
+          Security requirements expected across reseller and B2B operations. Items marked as gaps require scope finalization and phased development.
+          <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-shield-halved"></i> To Be Implemented / Enhanced</h4>
+          <ul class="gap-list">
+            <li>Two-factor authentication (OTP / App-based)</li>
+            <li>IP restriction & device binding</li>
+            <li>Transaction-level OTP (configurable)</li>
+            <li>Activity & audit logs (partial)</li>
+            <li>Fraud & abnormal activity alerts</li>
+            <li>Admin override & account freeze controls</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h4><i class="fas fa-lock"></i> Already Available</h4>
+          <ul class="feature-list">
+            <li>Role-based access control (RBAC)</li>
+            <li>Session timeout & forced logout</li>
+            <li>API & database encryption (configurable)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Admin & Super Control Panel -->
+    <section class="section">
+      <div class="section-header">
+        <h2>6. Admin & Super Control Panel</h2>
+        <div class="section-description">
+          Central governance controls for global service toggles, freeze actions, configuration, and operational risk management.
+          <div class="scope-tag scope-merchant"><i class="fas fa-store"></i>Merchant Scope</div>
+        </div>
+      </div>
+
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Global service enable / disable</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">Already available in current system controls.</td>
+          </tr>
+          <tr>
+            <td>User & wallet freeze controls</td>
+            <td><span class="status-badge status-not-available"><i class="fas fa-times-circle"></i>Not Implemented</span></td>
+            <td class="notes-content">Requires implementation of freeze flags and enforcement across services.</td>
+          </tr>
+          <tr>
+            <td>Margin & commission master configuration</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">Already available in configuration.</td>
+          </tr>
+          <tr>
+            <td>Manual transaction adjustments (with audit logs)</td>
+            <td><span class="status-badge status-clarification"><i class="fas fa-question-circle"></i>Clarification Required</span></td>
+            <td class="notes-content">Requires approval workflow and audit trail definition before implementation.</td>
+          </tr>
+          <tr>
+            <td>Risk management dashboard</td>
+            <td><span class="status-badge status-clarification"><i class="fas fa-question-circle"></i>Clarification Required</span></td>
+            <td class="notes-content">Needs final definition of risk indicators, thresholds, and monitoring sources.</td>
+          </tr>
+          <tr>
+            <td>System configuration management</td>
+            <td><span class="status-badge status-clarification"><i class="fas fa-question-circle"></i>Clarification Required</span></td>
+            <td class="notes-content">Scope depends on operational controls expected by Toshani Digital.</td>
+          </tr>
+          <tr>
+            <td>Broadcast notifications</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">Notification system exists; broadcast module flow can be confirmed/enhanced if required.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. Pre-Launch & Post-Launch Requirements -->
+    <section class="section">
+      <div class="section-header">
+        <h2>7. Pre-Launch & Post-Launch Requirements</h2>
+        <div class="section-description">
+          Go-live readiness and ongoing operational requirements for stability, monitoring, documentation, and support.
+          <div class="scope-tag scope-shared"><i class="fas fa-link"></i>Shared</div>
+        </div>
+      </div>
+
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Staging & UAT environments</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>In Progress</span></td>
+            <td class="notes-content">Can be arranged as per deployment plan and testing schedule.</td>
+          </tr>
+          <tr>
+            <td>Load & stress testing</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">To be scheduled based on expected transaction volumes and provider limits.</td>
+          </tr>
+          <tr>
+            <td>Disaster recovery & backups</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>In Progress</span></td>
+            <td class="notes-content">Backup and recovery strategy to be aligned with infra and compliance needs.</td>
+          </tr>
+          <tr>
+            <td>SLA-based monitoring</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">Depends on SLA definition and monitoring scope.</td>
+          </tr>
+          <tr>
+            <td>Version control & change logs</td>
+            <td><span class="status-badge status-available"><i class="fas fa-check-circle"></i>Available</span></td>
+            <td class="notes-content">Supported through standard release management practices.</td>
+          </tr>
+          <tr>
+            <td>Technical & user documentation</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>In Progress</span></td>
+            <td class="notes-content">Will be updated as modules are finalized and approved.</td>
+          </tr>
+          <tr>
+            <td>Training & handover support</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>In Progress</span></td>
+            <td class="notes-content">To be planned post-UAT and prior to production launch.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8. Future-Ready & Scalability -->
+    <section class="section">
+      <div class="section-header">
+        <h2>8. Future-Ready & Scalability (Optional)</h2>
+        <div class="section-description">
+          Recommended capabilities to support growth, modular expansion, white-label readiness, and advanced risk intelligence.
+          <div class="scope-tag scope-confirm"><i class="fas fa-clipboard-check"></i>Requires Confirmation</div>
+        </div>
+      </div>
+
+      <table class="requirement-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Modular architecture for new service additions</td>
+            <td><span class="status-badge status-partial"><i class="fas fa-exclamation-circle"></i>Partially Available</span></td>
+            <td class="notes-content">Can be strengthened via modular service abstraction and configuration-led enablement.</td>
+          </tr>
+          <tr>
+            <td>Multi-tenant capability</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">Requires architecture-level planning and tenant isolation strategy.</td>
+          </tr>
+          <tr>
+            <td>Mobile app readiness</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">Depends on product roadmap and API stabilization.</td>
+          </tr>
+          <tr>
+            <td>White-label support</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Pending / Planned</span></td>
+            <td class="notes-content">Requires theming, branding options, and configuration abstraction.</td>
+          </tr>
+          <tr>
+            <td>AI-based fraud detection</td>
+            <td><span class="status-badge status-pending"><i class="fas fa-clock"></i>Future Scope</span></td>
+            <td class="notes-content">Recommended after baseline monitoring and fraud alerting are in place.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="summary-section">
+        <h3><i class="fas fa-chart-line"></i> Overall Summary</h3>
+        <p style="color: var(--text-secondary); font-size: 15px;">
+          The platform already supports most core wallet, transaction, and reporting features. Primary gaps are focused on
+          advanced security controls, expanded hierarchy, analytics/reconciliation, and governance dashboards. These can be
+          addressed through phased development and requirement finalization.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="report-footer">
+      Report generated on January 15, 2026 | For internal review and client discussion (scope finalization required for items marked as “Clarification Required” or “Pending / Planned”).
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Tooltips for status badges
+      const badges = document.querySelectorAll(".status-badge");
+      badges.forEach(badge => {
+        badge.title = `Status: ${badge.textContent.trim()}`;
+      });
+
+      // Hover effects for rows
+      const rows = document.querySelectorAll(".requirement-table tbody tr");
+      rows.forEach(row => {
+        row.addEventListener("mouseenter", function () {
+          this.style.transform = "translateY(-1px)";
+          this.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.05)";
+        });
+        row.addEventListener("mouseleave", function () {
+          this.style.transform = "translateY(0)";
+          this.style.boxShadow = "none";
+        });
+      });
+
+      // KPI Counter (auto-count status badges)
+      const text = (el) => el.textContent.toLowerCase();
+      const all = Array.from(document.querySelectorAll(".status-badge"));
+
+      const available = all.filter(b => text(b).includes("available") && !text(b).includes("partially")).length;
+      const partial = all.filter(b => text(b).includes("partially")).length;
+      const pending = all.filter(b => text(b).includes("pending") || text(b).includes("planned")).length;
+      const notimpl = all.filter(b => text(b).includes("not implemented")).length;
+      const clar = all.filter(b => text(b).includes("clarification")).length;
+
+      document.getElementById("kpiAvailable").textContent = available;
+      document.getElementById("kpiPartial").textContent = partial;
+      document.getElementById("kpiPending").textContent = pending;
+      document.getElementById("kpiNot").textContent = notimpl;
+      document.getElementById("kpiClar").textContent = clar;
+    });
+  </script>
+</body>
+</html>
